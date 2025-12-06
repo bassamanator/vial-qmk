@@ -2,3 +2,6 @@ VIA_ENABLE = yes
 VIAL_ENABLE = yes
 CAPS_WORD_ENABLE = yes
 LAYER_LOCK_ENABLE = yes
+LEADER_ENABLE = yes
+# Optimize code
+LTO_ENABLE = yes
