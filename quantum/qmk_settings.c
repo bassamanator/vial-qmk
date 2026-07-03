@@ -209,7 +209,7 @@ void qmk_settings_reset(void) {
     QS.combo_term = COMBO_TERM;
     QS.tapping_term = TAPPING_TERM;
     QS.tapping_v2 = 0;
-    QS.quick_tap_term = TAPPING_TERM;
+    QS.quick_tap_term = QUICK_TAP_TERM;
     QS.tap_code_delay = TAP_CODE_DELAY;
     QS.tap_hold_caps_delay = TAP_HOLD_CAPS_DELAY;
     QS.tapping_toggle = TAPPING_TOGGLE;
@@ -221,6 +221,10 @@ void qmk_settings_reset(void) {
     clear_keyboard();
     keymap_config.raw = 0;
     keymap_config.oneshot_enable = 1;
+    keymap_config.nkro = NKRO_DEFAULT_ON;
+#ifdef AUTOCORRECT_ENABLE
+    keymap_config.autocorrect_enable = true;
+#endif
     eeconfig_update_keymap(&keymap_config);
 
     /* to trigger all callbacks */
