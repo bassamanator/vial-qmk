@@ -209,6 +209,18 @@ void qmk_settings_reset(void) {
     QS.combo_term = COMBO_TERM;
     QS.tapping_term = TAPPING_TERM;
     QS.tapping_v2 = 0;
+#ifdef PERMISSIVE_HOLD
+    QS.tapping_v2 |= (1 << QS_tapping_permissive_hold_bit);
+#endif
+#ifdef HOLD_ON_OTHER_KEY_PRESS
+    QS.tapping_v2 |= (1 << QS_tapping_hold_on_other_key_press_bit);
+#endif
+#ifdef RETRO_TAPPING
+    QS.tapping_v2 |= (1 << QS_tapping_retro_tapping_bit);
+#endif
+#ifdef CHORDAL_HOLD
+    QS.tapping_v2 |= (1 << QS_tapping_chordal_hold_bit);
+#endif
     QS.quick_tap_term = QUICK_TAP_TERM;
     QS.tap_code_delay = TAP_CODE_DELAY;
     QS.tap_hold_caps_delay = TAP_HOLD_CAPS_DELAY;
